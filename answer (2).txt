@@ -1,0 +1,15 @@
+Measuring trasnfer file times
+
+Results:
+1MB file: real 1.19s, user 0.43s, sys 0.23s
+
+5MB file: real 3.05s, user 0.83s, sys 0.83s
+
+10MB file: real 3.26s, user 1.20s, sys 1.65s
+
+50MB file: real 11.17s, user 4.49s, sys 6.51s
+
+100MB file: real 20.41s, user 8.29s, sys 11.97s
+
+Analysis/Conculsion (Bottleneck):
+The execution time increases with file size in essentially a linear pattern. The bottleneck is the use of FIFOs when it comes to inter-process communication. Here each chink is basically requiring that data is copied between user and kernel space, and also includes the switches between client and server processes. So with the bottleneck as the file size gets bigger and bigger the overhead grows along with it which is why the system and user times combined are portion of the real elasped time.
